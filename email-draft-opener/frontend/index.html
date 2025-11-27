@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכת יצירת טיוטות מייל</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📧 מערכת יצירת טיוטות מייל</h1>
+            <p class="subtitle">מלאי את הפרטים והמערכת תיצור עבורך טיוטות ב-Outlook</p>
+        </header>
+
+        <div class="status-indicator">
+            <div id="serverStatus" class="status-badge disconnected">
+                <span class="status-dot"></span>
+                <span class="status-text">מנסה להתחבר לשרת המקומי...</span>
+            </div>
+        </div>
+
+        <form id="emailForm" class="email-form">
+            <!-- נושא המייל -->
+            <div class="form-group">
+                <label for="subject">
+                    <span class="label-icon">📝</span>
+                    נושא המייל
+                    <span class="required">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="subject" 
+                    name="subject" 
+                    placeholder="לדוגמה: קורות חיים למשרת מפתח/ת"
+                    required
+                >
+            </div>
+
+            <!-- כתובות הנמענים -->
+            <div class="form-group">
+                <label for="recipients">
+                    <span class="label-icon">👥</span>
+                    כתובות נמענים
+                    <span class="required">*</span>
+                </label>
+                <textarea 
+                    id="recipients" 
+                    name="recipients" 
+                    rows="4"
+                    placeholder="הזיני כתובת אחת בכל שורה, לדוגמה:&#10;hr@company1.com&#10;jobs@company2.com&#10;recruitment@company3.com"
+                    required
+                ></textarea>
+                <small class="help-text">כל כתובת בשורה נפרדת - תיווצר טיוטה נפרדת לכל נמען</small>
+            </div>
+
+            <!-- גוף ההודעה -->
+            <div class="form-group">
+                <label for="body">
+                    <span class="label-icon">✉️</span>
+                    גוף ההודעה
+                    <span class="required">*</span>
+                </label>
+                <textarea 
+                    id="body" 
+                    name="body" 
+                    rows="8"
+                    placeholder="שלום רב,&#10;&#10;אני שולח/ת אליכם קורות חיים של מועמד/ת מעולה/ת...&#10;&#10;בברכה,"
+                    required
+                ></textarea>
+            </div>
+
+            <!-- העלאת קובץ -->
+            <div class="form-group">
+                <label for="attachment">
+                    <span class="label-icon">📎</span>
+                    קובץ קורות חיים
+                    <span class="required">*</span>
+                </label>
+                <div class="file-input-wrapper">
+                    <input 
+                        type="file" 
+                        id="attachment" 
+                        name="attachment"
+                        accept=".pdf,.doc,.docx"
+                        required
+                    >
+                    <label for="attachment" class="file-input-label">
+                        <span class="file-icon">📁</span>
+                        <span class="file-text">בחרי קובץ</span>
+                    </label>
+                    <span id="fileName" class="file-name"></span>
+                </div>
+                <small class="help-text">פורמטים נתמכים: PDF, DOC, DOCX</small>
+            </div>
+
+            <!-- כפתור שליחה -->
+            <div class="form-actions">
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span class="btn-icon">🚀</span>
+                    <span class="btn-text">צור טיוטות ב-Outlook</span>
+                </button>
+            </div>
+        </form>
+
+        <!-- הודעות מערכת -->
+        <div id="messageBox" class="message-box hidden"></div>
+
+        <footer class="footer">
+            <p>💡 טיפ: וודאי שתוכנת Outlook והשרת המקומי פועלים במחשב</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+```
+
+---
+
+## 📁 איך לארגן את הקבצים?
+
+צרי את המבנה הזה במחשב שלך:
+```
+frontend/
+├── index.html          ← הקוד שהעתקת עכשיו
+├── css/
+│   └── style.css      ← הקוד שכבר העתקת
+└── js/
+    └── app.js         ← הקוד שכבר העתקת
